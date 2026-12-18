@@ -56,3 +56,10 @@ test('hacs.json declares bare bundle filename and valid HACS plugin keys (#66)',
   assert.equal(fs.existsSync('dist/' + hacs.filename), true);
   assert.deepEqual(Object.keys(hacs).sort(), ['filename', 'name', 'render_readme']);
 });
+
+test('revoking a token refreshes the list without relying on the revoked event', () => {
+  const source = fs.readFileSync('src/index.js', 'utf8');
+  const body = source.slice(source.indexOf('async _revokeToken('), source.indexOf('async _toggleMode('));
+  assert.match(body, /revoke_token/);
+  assert.match(body, /await this\._refresh\(\)/);
+});
