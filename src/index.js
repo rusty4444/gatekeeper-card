@@ -400,7 +400,10 @@ class GatekeeperCard extends LitElement {
     this._setLoading(true);
     try {
       await this._hass.callService('gatekeeper', 'revoke_token', { token_id: tokenId });
-      // gatekeeper_token_revoked event will trigger refresh.
+      // Refresh straight away, as _createToken does: the
+      // gatekeeper_token_revoked event subscription can fail (older HA,
+      // missing permissions), which left revoked tokens showing as active.
+      await this._refresh();
     } catch (e) {
       this._error = 'Failed to revoke token: ' + e.message;
     }

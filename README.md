@@ -22,7 +22,7 @@
 - **Token creation form** — Set label, duration, entity scopes, domain scopes, and allowed services per token.
 - **QR code display** — In-browser QR code generation (no external API calls) for easy sharing.
 - **Guest URL sharing** — Copy-to-clipboard or native share sheet (iOS/Android).
-- **Token expiry indicators** — Color-coded status (ok / soon / expiring / revoked) with remaining time.
+- **Token expiry indicators** — Colour-coded status (ok / soon / expiring / revoked) with remaining time.
 - **Visual editor** — Configure the card from Home Assistant, including a **Show remaining clicks** checkbox for use-limited tokens.
 
 ## Installation
@@ -115,6 +115,6 @@ The build output is written to `dist/gatekeeper-card.js`.
 
 This project was developed with the assistance of AI tools.
 
-## License
+## Licence
 
 MIT
